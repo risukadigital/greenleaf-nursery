@@ -90,6 +90,7 @@ main {
   margin: 1.5rem 0;
 }
 
+/* Plant Grid */
 .plant-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -127,5 +128,90 @@ main {
 @media (min-width: 900px) {
   .plant-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Enquiry Form */
+.enquiry-section {
+  max-width: 650px;
+  margin: 4rem auto 2rem;
+  padding: 2rem;
+  background-color: white;
+  border: 1px solid #d5e4d1;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.enquiry-section h2 {
+  text-align: center;
+  color: #2e7d32;
+  margin-bottom: 0.5rem;
+}
+
+.enquiry-section > p {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #b7cdb3;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.form-group input:focus {
+  outline: 2px solid #2e7d32;
+  border-color: #2e7d32;
+}
+
+.error-message {
+  display: block;
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+#submit-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#submit-btn:hover {
+  background-color: #1b5e20;
+}
+
+#form-success {
+  margin-top: 1rem;
+  text-align: center;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+@media (max-width: 500px) {
+  .enquiry-section {
+    padding: 1.25rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
   }
 }
