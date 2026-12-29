@@ -35,6 +35,61 @@ main {
   color: #2e7d32;
 }
 
+/* Search Input */
+#search-input {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #b7cdb3;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+#search-input:focus {
+  outline: 2px solid #2e7d32;
+  border-color: #2e7d32;
+}
+
+/* Category Filter Buttons */
+#category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.category-btn {
+  padding: 0.65rem 1.25rem;
+  border: 1px solid #2e7d32;
+  border-radius: 20px;
+  background-color: white;
+  color: #2e7d32;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.category-btn:hover {
+  background-color: #e0eee0;
+}
+
+/* Highlight Active Category */
+.category-btn.active {
+  background-color: #2e7d32;
+  color: white;
+  font-weight: bold;
+}
+
+/* No Results Message */
+#no-results {
+  text-align: center;
+  color: #a33b32;
+  font-weight: bold;
+  margin: 1.5rem 0;
+}
+
 .plant-grid {
   display: grid;
   grid-template-columns: 1fr;

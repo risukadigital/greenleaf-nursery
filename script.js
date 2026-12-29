@@ -1,4 +1,3 @@
-// Plant data array
 const plants = [
   {
     name: "Snake Plant",
@@ -38,11 +37,18 @@ const plants = [
   },
 ];
 
-// Function to create plant cards dynamically
-function displayPlants() {
-  const container = document.getElementById("plant-container");
+const container = document.getElementById("plant-container");
+const searchInput = document.getElementById("search-input");
+const categoryButtons = document.querySelectorAll(".category-btn");
+const noResults = document.getElementById("no-results");
 
-  plants.forEach(function (plant) {
+let activeCategory = "All";
+
+// Create and display plant cards
+function displayPlants(filteredPlants) {
+  container.innerHTML = "";
+
+  filteredPlants.forEach(function (plant) {
     const card = document.createElement("article");
     card.className = "plant-card";
 
@@ -66,7 +72,42 @@ function displayPlants() {
 
     container.appendChild(card);
   });
+
+  noResults.hidden = filteredPlants.length > 0;
 }
 
-// Display plants when the page loads
-displayPlants();
+// Filter plants by search and category
+function filterPlants() {
+  const searchText = searchInput.value.toLowerCase();
+
+  const filteredPlants = plants.filter(function (plant) {
+    const matchesName = plant.name.toLowerCase().includes(searchText);
+    const matchesCategory =
+      activeCategory === "All" || plant.category === activeCategory;
+
+    return matchesName && matchesCategory;
+  });
+
+  displayPlants(filteredPlants);
+}
+
+// Search plants whenever the user types
+searchInput.addEventListener("input", filterPlants);
+
+// Filter plants when a category button is clicked
+categoryButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    activeCategory = button.dataset.category;
+
+    categoryButtons.forEach(function (btn) {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    filterPlants();
+  });
+});
+
+// Display all plants on page load
+filterPlants();
